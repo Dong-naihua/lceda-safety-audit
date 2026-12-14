@@ -135,53 +135,61 @@ lceda-safety-audit/
 4. Python 3.9+，无需额外重型依赖（解析脚本仅用标准库或轻量库）。
 
 ```powershell
-Get-Command easyeda-pro, lceda-pro -ErrorAction SilentlyContinue | Select-Object Name, Source
+Get-Command lceda-pro -ErrorAction SilentlyContinue | Select-Object Name, Source
 ```
 
 ```shell
-easyeda-pro --help
-easyeda-pro doctor
+lceda-pro --help
+lceda-pro doctor
 ```
+
+本机实测（`lceda-pro doctor`）：`ok:true` / `connected:true` / `versionMatch:true`，端点 `JLCEDAPro3e895c85`，运行模式 `HALF_OFFLINE`。
 
 > 所有命令均返回统一 JSON 信封 `{ "ok": true, "value": {...}, "logs": [], "durationMs": 12 }`。**每步都要检查外层 `ok` 字段并核对磁盘产物**；`invoke` 的 `ok:true` 只表示代码执行了，不代表业务成功，需继续检查 `value`。
 
 ---
 
-## 7. 快速开始
+## 7. 快速开始（本机实测命令，非文档照抄）
 
-命令来自官方文档 `prodocs.lceda.cn/storage/texts/api/guide/cli-for-ai.md`，执行前请用 `--help` 核对本机版本。
+命令名以本机 `--help` 输出为准：**本机为 `lceda-pro`**（官方文档写 `easyeda-pro`，是同一 CLI 的不同打包名）。执行前用 `lceda-pro --help` 核对。本机工程位于 `C:\Users\lily\Documents\LCEDA-Pro\projects\`（不是文档里的 `EasyEDA-Pro`）。
 
 ```shell
 # 1) 打开工程，拿到 sessionId
-easyeda-pro open --path "C:/Users/username/Documents/EasyEDA-Pro/projects/MyBoard/MyBoard.eprj3" --headless true
+lceda-pro open --path "C:/Users/lily/Documents/LCEDA-Pro/projects/stm32f103-min/stm32f103-min.eprj3"
 
-# 2) 导出网表与 BOM
-easyeda-pro invoke --session <sessionId> --code-file scripts/export_project.js --timeout 120000
+# 2) 导出网表与 BOM（脚本见 tests/case-1-clean/export_project.js）
+lceda-pro invoke --session <sessionId> --code-file scripts/export_project.js --timeout 120000
 
 # 3) 运行安全审查
-python scripts/report.py --netlist ./exported/netlist.json --bom ./exported/bom.csv --out ./report.md
+python scripts/report.py --netlist ./exported/netlist.net --bom ./exported/bom.csv --out ./report.md
 
 # 4) 关闭会话
-easyeda-pro session close --session <sessionId> --destroy true
+lceda-pro session close --session <sessionId> --destroy true
 ```
 
-`scripts/export_project.js` 的核心调用（官方文档第 8.8、8.9、8.13 节）：
+`scripts/export_project.js` 的真实调用（已在 `E:/dnh/04-Practice/stm32f103-min/tmp/step7d_export_text.js` 实测通过）：
 
 ```javascript
-const dir = 'C:/Users/username/Documents/EasyEDA-Pro/projects/MyBoard/exported/';
-const netlist = await eda.sch_ManufactureData.getNetlistFile('MyBoard-Netlist');
-const bom = await eda.sch_ManufactureData.getBomFile('MyBoard-BOM', 'xlsx');
-const results = [
-  await eda.sys_FileSystem.saveFileToFileSystem(dir, netlist),
-  await eda.sys_FileSystem.saveFileToFileSystem(dir, bom)
-];
-return { results, files: await eda.sys_FileSystem.listFilesOfFileSystem(dir) };
+const DIR = 'C:/Users/lily/Documents/LCEDA-Pro/projects/stm32f103-min/outputs/';
+// 关键 1：网表必须传第二参数格式 'Protel2'；返回 File 对象要先 .text()
+const f = await eda.sch_ManufactureData.getNetlistFile('stm32f103min-SCH_NET', 'Protel2');
+const txt = await f.text();
+const blob = new Blob([txt], { type: 'text/plain' });
+// 关键 2：saveFileToFileSystem 第三参数 fileName 必传，否则返回 false
+const saved = await eda.sys_FileSystem.saveFileToFileSystem(DIR, blob, 'stm32f103min-SCH_NET.net');
+// BOM 同理，先 .text() 再包 Blob
+const bf = await eda.sch_ManufactureData.getBomFile('stm32f103min-BOM', 'csv');
+const btxt = await bf.text();
+await eda.sys_FileSystem.saveFileToFileSystem(DIR, new Blob([btxt], { type: 'text/csv' }), 'stm32f103min-BOM.csv');
+return { saved };
 ```
 
-**两个已记录的坑**：
+**实测踩坑（均已验证，详见 `E:/dnh/04-Practice/*/交付报告.md`）**：
 
-- `saveFileToFileSystem` **不覆盖同名文件**，重复导出返回 `false`。换新目录或先 `deleteFileInFileSystem(uri)`，并逐个检查布尔值。
-- 打开工程不等于打开页面。操作前用 `DMT_EditorControl.openDocument()` 打开目标页并 `waitForDocumentReady()`；写盘后等 `waitForPersistReady({ projectId })`。方法名用 `easyeda-pro doc api --class-name SCH_ManufactureData` 核对。
+- `saveFileToFileSystem` **不覆盖同名文件**，重复导出返回 `false`；第三参数 `fileName` 必传，目录不存在也返回 `false`（接口不建目录）。
+- 文本类导出必须先 `.text()` 再 `new Blob([...])` 包装，否则触发 `readAsDataURL` 类型错误。
+- 打开工程不等于打开页面。导出前用 `eda.dmt_EditorControl.openDocument(pageUuid)` + `waitForDocumentReady()` 切到原理图页；PCB 态下 `sch_ManufactureData.get*File()` 返回 undefined，会导出 20 字节空文件。
+- 引脚功能名在 `pinName` 字段（不是 `name`）；`dmt_Project.save()` 不存在，用 `sch_Document.save()` / `pcb_Document.save()`。
 
 ---
 
@@ -189,7 +197,7 @@ return { results, files: await eda.sys_FileSystem.listFilesOfFileSystem(dir) };
 
 | 案例                   | 输入                                                 | 预期结果                              | 对应目标  |
 | -------------------- | -------------------------------------------------- | --------------------------------- | ----- |
-| `case-1-clean`       | 官方 prompt-badge 示例工程（ERC 通过）                       | 0 隐患，证明无误报                        | G1    |
+| `case-1-clean`       | 自建 stm32f103-min 最小系统（已实测 DRC 0 违规、网表 8803B 导出成功） | 0 隐患，证明无误报                        | G1    |
 | `case-2-voltage-soa` | 6.3V 电容接 12V 网络；MOS 工作点越出 SOA                      | 报出 2 处，附耐压值/工作点与手册出处；ERC 对这两处仍为 0 | G2、G4 |
 | `case-3-dc-bias`     | 10μF/25V X5R 电容作 12V 电源去耦，有效容值只剩 2.4μF，后级要求 ≥4.7μF | 报出有效容值不足并给替代型号                    | G3    |
 | `injected-10`        | 三类隐患共 10 处预注入                                      | 统计召回率与误报率，与 ERC 命中数（预期 0）对比       | G5    |
