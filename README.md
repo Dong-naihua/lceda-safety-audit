@@ -214,6 +214,11 @@ python tests/run_all.py --json-out report.json --md-out report.md
 
 ## 9. 手册数据来源（不得编造）
 
+> **进度（2026-12-15）**：已完成 6 款器件的数据整理，见 `references/capacitors.md`（DC-Bias 曲线）、
+> `references/mosfets.md`（SOA/额定值）、`references/regulators.md`（最小输出电容）、
+> `references/coverage.md`（覆盖范围与不支持声明）。每条附手册链接与出处位置，
+> 严格区分"手册表格直读 / 曲线旁证 / 未收录"，未取得的数据一律标"无法判定"，不编造不外推。
+
 每款器件在 `references/` 中必须记录：型号、厂商、手册版本、章节、页号、参数摘录方式。
 
 | 类别        | 目标器件            | 关键参数               | 出处              |
