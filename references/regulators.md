@@ -12,7 +12,8 @@
 | 项 | 值 |
 |---|---|
 | 型号 | AMS1117-3.3（固定 3.3V）；同系列含 ADJ / 1.8 / 2.5 / 5.0 |
-| 厂商 | 常见授权/兼容厂：WPM(微源)、Silkor(希尔科)、Advanced Monolithic Systems 等 |
+| 厂商（手册原厂） | Advanced Monolithic Systems (AMS，美国)——判据以其原厂 datasheet 为准 |
+| 常见兼容厂 | WPM(微源)、Silkor(希尔科)、晶扬电子、JSMSEMI(杰盛微)等，参数可能有差异，立创在售多为兼容版 |
 | 类型 | 1A 正向低压差线性稳压器（LDO） |
 | 最大输出电流 | 1A（部分版本标 1.4A） |
 | 输入电压范围 | 最高 30V |

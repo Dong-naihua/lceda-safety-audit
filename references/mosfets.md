@@ -13,7 +13,8 @@
 | 项 | 值 | 出处 |
 |---|---|---|
 | 型号 | AO3400A（科信同款标 KO3400A） | 捷配数据手册 https://pdf.jiepei.com/ao3400a(ko3400a)-48739231.html |
-| 厂商 | AOS(Alpha & Omega) / 立创在售为 UMW(友台) C347475 | 立创 https://item.szlcsc.com/324135.html |
+| 厂商（手册原厂） | AOS 万代半导体（Alpha & Omega，美国） | AOS 官网 https://aosmd.com/products/mosfets/low-voltage-mosfets-12v-30v/ao3400a |
+| 立创在售版本 | UMW(友台) 兼容版 C347475，**非 AOS 原厂** | 立创 https://item.szlcsc.com/324135.html |
 | 类型 | N 沟道，逻辑电平 | — |
 | VDS | 30 V | datasheet 绝对最大额定值 |
 | VGS | ±12 V | 同上 |
