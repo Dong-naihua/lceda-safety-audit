@@ -15,7 +15,7 @@
 | 类别 | 型号 | 厂商（手册原厂） | 数据文件 | 关键参数 | 数据完备度 |
 |---|---|---|---|---|---|
 | MLCC | GRM21BR61C106KE15L (10µF/16V/X5R/0805) | **村田 Murata**（日本） | capacitors.md | DC-Bias 6 点（0/2/4V 表格直读；8/12/16V 曲线+旁证） | 完整，可判定 |
-| MLCC | GRM32DR61E106KA12L (10µF/25V/X5R/1210) | **村田 Murata**（日本） | capacitors.md | 仅规格，DC-Bias 曲线未收录 | 不完整，只做定性提示 |
+| MLCC | GRM32DR61E106KA12L (10µF/25V/X5R/1210) | **村田 Murata**（日本） | capacitors.md | 仅规格，DC-Bias 曲线未收录；**已停产/NRND，不作替代推荐** | 不完整，只做定性提示 |
 | MOS | AO3400A (30V/5.7A/1.4W/SOT-23) | **AOS 万代半导体**（Alpha & Omega，美国）；立创在售为 UMW 友台兼容版 | mosfets.md | 绝对最大额定值 + 热参数 | 额定值完整，SOA 曲线未数字化 |
 | MOS | IRLZ44N (55V/47A/83W/TO-220) | **英飞凌 Infineon**（德国，原 IR） | mosfets.md | 英飞凌官网额定值 + 热参数 | 额定值完整，SOA 曲线未数字化 |
 | LDO | AMS1117-3.3 (及全系列) | **Advanced Monolithic Systems (AMS)**（美国）；兼容厂众多（微源/晶扬/杰盛微等） | regulators.md | 最小输出电容 ≥10µF 钽电容（datasheet 原文） | 完整，可判定 |
