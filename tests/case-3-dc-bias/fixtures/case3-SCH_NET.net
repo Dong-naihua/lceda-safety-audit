@@ -1,0 +1,115 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+U1
+FOOTPRINT
+SOT-223
+PARTTYPE
+AMS1117-3.3
+DESCRIPTION
+1A 正向低压差线性稳压器 固定3.3V输出
+Component Kind
+Standard
+Designator
+U1
+Manufacturer
+Advanced Monolithic Systems
+Manufacturer Part
+AMS1117-3.3
+Voltage - Output
+3.3V
+*
+]
+[
+DESIGNATOR
+C5
+FOOTPRINT
+C0805
+PARTTYPE
+GRM21BR61C106KE15L
+DESCRIPTION
+容值:10uF;精度:±10%;额定电压:16V;温度系数:X5R
+Component Kind
+Standard
+Designator
+C5
+Manufacturer
+Murata
+Manufacturer Part
+GRM21BR61C106KE15L
+Value
+10uF
+Voltage Rating
+16V
+Temperature Coefficient
+X5R
+*
+]
+[
+DESIGNATOR
+C6
+FOOTPRINT
+C0603
+PARTTYPE
+CC0603KRX7R9BB104
+DESCRIPTION
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R
+Component Kind
+Standard
+Designator
+C6
+Manufacturer
+YAGEO
+Manufacturer Part
+CC0603KRX7R9BB104
+Value
+100nF
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+*
+]
+[
+DESIGNATOR
+C7
+FOOTPRINT
+C0402
+PARTTYPE
+C0402C0G1C200G
+DESCRIPTION
+容值:20pF;精度:±2%;额定电压:16V;温度系数:C0G
+Component Kind
+Standard
+Designator
+C7
+Manufacturer
+TDK
+Manufacturer Part
+C0402C0G1C200G
+Value
+20pF
+Voltage Rating
+16V
+Temperature Coefficient
+C0G；NP0
+*
+]
+(
++12V 
+U1-3 AMS1117-3.3-VIN Passive 
+)
+(
+3V3 
+U1-2 AMS1117-3.3-VOUT Passive 
+C5-1 GRM21BR61C106KE15L-1 Passive 
+C6-1 CC0603KRX7R9BB104-1 Passive 
+C7-1 C0402C0G1C200G-1 Passive 
+)
+(
+GND 
+U1-1 AMS1117-3.3-GND Passive 
+C5-2 GRM21BR61C106KE15L-2 Passive 
+C6-2 CC0603KRX7R9BB104-2 Passive 
+C7-2 C0402C0G1C200G-2 Passive 
+)

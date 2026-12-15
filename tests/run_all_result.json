@@ -1,0 +1,18 @@
+[
+  {
+    "case": "case-1-clean",
+    "note": "真实 stm32f103-min 工程；网络名无电压标注，零误报",
+    "expect_fail": 0,
+    "actual_fail": 0,
+    "undetermined": 2,
+    "pass": true
+  },
+  {
+    "case": "case-3-dc-bias",
+    "note": "注入 10uF X5R 接 AMS1117 输出；应报 1 处 DC-Bias 隐患",
+    "expect_fail": 1,
+    "actual_fail": 1,
+    "undetermined": 1,
+    "pass": true
+  }
+]

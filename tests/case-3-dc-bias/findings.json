@@ -1,0 +1,61 @@
+{
+  "engine": "check_dc_bias",
+  "summary": {
+    "total_capacitors": 3,
+    "findings_fail": 1,
+    "findings_pass": 1,
+    "undetermined": 1
+  },
+  "findings": [
+    {
+      "type": "dc_bias",
+      "status": "fail",
+      "severity": "high",
+      "designator": "C5",
+      "part": "GRM21BR61C106KE15L",
+      "bias_V": 3.3,
+      "nominal_uF": 10.0,
+      "retention": 0.77,
+      "effective_uF": 7.7,
+      "effective_worst_uF": 6.93,
+      "downstream": {
+        "designator": "U1",
+        "part": "AMS1117-3.3",
+        "shared_nets": [
+          "3V3"
+        ],
+        "min_output_cap_uF": 10.0,
+        "cap_type_required": "tantalum"
+      },
+      "shortfall_pct": 30.7,
+      "root_cause": "C5(GRM21BR61C106KE15L, 10.0µF X5R) 接在 3.3V 直流偏压下，按手册曲线保持率约 77%，有效容值仅 7.7µF（叠加 ±10% 公差最差 6.93µF），低于后级 AMS1117-3.3 手册要求的最小输出电容 10.0µF，环路稳定性无法保证，可能导致上电间歇死机或输出振荡。",
+      "fix": "将 C5 换成更大容值/更高耐压/更大封装的 MLCC（如 22µF 或 25V 1210 封装），或按 AMS1117-3.3 手册改用 tantalum电容；换 MLCC 时须同时核对 ESR 与偏压衰减。",
+      "verify": "验证方法：示波器测稳压器输出纹波与负载阶跃响应，确认无振荡；用 LCR 表在直流偏置下实测容值；或查原厂 SimSurfing 导出该型号 C-DC bias CSV 复核。",
+      "sources": [
+        "references/capacitors.md",
+        "references/regulators.md"
+      ],
+      "source_urls": [
+        "https://docs.rs-online.com/ea1a/0900766b813885d2.pdf",
+        "https://datasheet.eeworld.com.cn/new_part/AMS1117-3.3V,wpm,67217167.html"
+      ]
+    },
+    {
+      "type": "dc_bias",
+      "status": "pass",
+      "severity": "info",
+      "designator": "C7",
+      "part": "C0402C0G1C200G",
+      "reason": "C0G；NP0 为温度补偿型介质，无直流偏压容值衰减效应"
+    }
+  ],
+  "undetermined": [
+    {
+      "type": "dc_bias",
+      "designator": "C6",
+      "part": "CC0603KRX7R9BB104",
+      "reason": "型号未收录 DC-Bias 曲线，禁止用 X5R/X7R 泛指规律估算容值",
+      "next_step": "查厂商 SimSurfing 导出 CSV，或补充到 references/capacitors.md"
+    }
+  ]
+}

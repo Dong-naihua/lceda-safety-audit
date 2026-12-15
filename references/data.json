@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-12-15",
+  "discipline": "每条数值必须能在 references/*.md 找到出处；曲线旁证值与手册表格值分开标注；未收录型号一律返回 unable_to_judge，不插值不外推。",
+  "capacitors": [
+    {
+      "id": "CAP-001",
+      "part": "GRM21BR61C106KE15L",
+      "aliases": ["GRM21BR61C106KE15"],
+      "vendor": "Murata",
+      "nominal_uF": 10.0,
+      "rated_V": 16,
+      "dielectric": "X5R",
+      "package": "0805",
+      "dc_bias_points": [[0, 1.0], [2, 0.9], [4, 0.7], [8, 0.3], [12, 0.2], [16, 0.15]],
+      "point_source": {
+        "0-4V": "datasheet table (RS 收录版 p.2)",
+        "8-16V": "datasheet curve + independent cross-check"
+      },
+      "conditions": "25C, AC 1Vrms, DC applied 60s",
+      "tolerance": 0.10,
+      "temp_variation": 0.15,
+      "source_file": "references/capacitors.md",
+      "source_url": "https://docs.rs-online.com/ea1a/0900766b813885d2.pdf"
+    }
+  ],
+  "regulators": [
+    {
+      "id": "REG-001",
+      "part": "AMS1117-3.3",
+      "aliases": ["AMS1117", "AMS1117-3.3V", "LM1117-3.3"],
+      "vendor": "Advanced Monolithic Systems",
+      "min_output_cap_uF": 10.0,
+      "cap_type_required": "tantalum",
+      "output_V": 3.3,
+      "source_file": "references/regulators.md",
+      "source_url": "https://datasheet.eeworld.com.cn/new_part/AMS1117-3.3V,wpm,67217167.html",
+      "quote": "A minimum of 10uF tantalum capacitor is required at the output"
+    }
+  ],
+  "notes": {
+    "CAP-002": "GRM32DR61E106KA12L 已停产，不作替代推荐；DC-Bias 未收录。",
+    "C0G_NP0": "温度补偿型电容无 DC-Bias 效应，遇到时明确报 pass，不误报。",
+    "unknown_policy": "型号不在 capacitors 列表 → 返回 unable_to_judge，附'请查 SimSurfing 或补充手册'提示，禁止用 X5R 泛指规律估算。"
+  }
+}
